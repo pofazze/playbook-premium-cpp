@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Playbook PREMIUM · Cirurgião Particular Premium · Prévia V2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:#0a0a0e; --bg-2:#14141b; --bg-3:#1c1c25; --line:#2a2a36;
+    --text:#e8e8ec; --muted:#a0a0ad; --soft:#c8c8d2;
+    --gold:#c9a961; --gold-soft:#d4b87a; --gold-dark:#8a7340;
+  }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:'Crimson Pro',Georgia,serif; font-size:18px; line-height:1.7; -webkit-font-smoothing:antialiased; }
+  .container { max-width:880px; margin:0 auto; padding:0 32px; }
+  h1,h2,h3,h4,h5,nav,.kicker,.cite-author,.num,.label,.pillar-tag,.toc,.footer-meta,.step-num { font-family:'Inter',system-ui,sans-serif; }
+  h1 { font-size:56px; line-height:1.05; font-weight:800; margin:0 0 16px; letter-spacing:-0.02em; }
+  h2 { font-size:38px; line-height:1.15; font-weight:700; margin:80px 0 24px; letter-spacing:-0.015em; color:var(--gold-soft); }
+  h3 { font-size:26px; line-height:1.25; font-weight:600; margin:48px 0 16px; color:var(--text); }
+  h4 { font-size:18px; line-height:1.35; font-weight:600; margin:28px 0 10px; letter-spacing:0.04em; text-transform:uppercase; color:var(--gold); }
+  p { margin:0 0 16px; color:var(--soft); }
+  strong { color:var(--text); font-weight:600; }
+  em { color:var(--text); }
+  ul,ol { padding-left:24px; margin:0 0 20px; color:var(--soft); }
+  li { margin:0 0 8px; }
+  hr { border:0; border-top:1px solid var(--line); margin:56px 0; }
+  a { color:var(--gold-soft); }
+  .hero { padding:120px 32px 100px; text-align:center; border-bottom:1px solid var(--line); background:linear-gradient(180deg,#0e0e14,var(--bg)); }
+  .hero .kicker { font-size:11px; letter-spacing:0.4em; color:var(--gold); margin-bottom:24px; text-transform:uppercase; }
+  .hero h1 span { color:var(--gold); }
+  .hero .subtitle { font-size:22px; color:var(--muted); margin-top:24px; font-style:italic; max-width:660px; margin-left:auto; margin-right:auto; }
+  .hero .meta { margin-top:40px; font-size:12px; color:var(--muted); letter-spacing:0.2em; text-transform:uppercase; font-family:'Inter',sans-serif; }
+  .toc { background:var(--bg-2); border:1px solid var(--line); padding:32px 36px; margin:60px 0; font-size:14px; }
+  .toc h4 { margin-top:0; color:var(--gold); }
+  .toc ol { padding-left:18px; columns:2; column-gap:32px; }
+  .toc li { margin:0 0 6px; color:var(--muted); break-inside:avoid; }
+  .toc a { color:var(--soft); border-bottom:none; }
+  .toc a:hover { color:var(--gold); }
+  .pillar-banner { margin:80px 0 40px; padding:54px 44px; background:linear-gradient(135deg,#181820,#20202a); border:1px solid var(--gold-dark); text-align:center; }
+  .pillar-banner .pillar-tag { font-size:11px; letter-spacing:0.5em; color:var(--gold); margin-bottom:14px; text-transform:uppercase; }
+  .pillar-banner h2 { font-size:60px; margin:0 0 14px; color:var(--gold-soft); font-family:'Inter',sans-serif; font-weight:800; letter-spacing:-0.02em; }
+  .pillar-banner p { font-size:19px; color:var(--soft); font-style:italic; margin:0 auto; max-width:560px; }
+  blockquote { margin:24px 0; padding:20px 28px; border-left:3px solid var(--gold); background:var(--bg-2); font-style:italic; color:var(--soft); font-size:18px; line-height:1.55; }
+  blockquote .cite-author { display:block; margin-top:12px; font-style:normal; font-size:11px; letter-spacing:0.18em; color:var(--gold); text-transform:uppercase; }
+  .aside { margin:24px 0; padding:20px 24px; background:var(--bg-2); border:1px solid var(--line); border-left:3px solid var(--gold-dark); }
+  .aside .kicker { font-size:10px; letter-spacing:0.3em; color:var(--gold); text-transform:uppercase; margin-bottom:8px; }
+  .steps { counter-reset:step; padding:0; list-style:none; margin:20px 0 28px; }
+  .steps li { counter-increment:step; padding-left:48px; position:relative; margin:0 0 14px; min-height:32px; }
+  .steps li::before { content:counter(step,decimal-leading-zero); position:absolute; left:0; top:-2px; width:32px; height:32px; border:1px solid var(--gold-dark); color:var(--gold); font-family:'Inter',sans-serif; font-size:12px; font-weight:600; display:flex; align-items:center; justify-content:center; }
+  table { width:100%; border-collapse:collapse; margin:20px 0 28px; font-size:15px; }
+  th,td { padding:10px 14px; text-align:left; border-bottom:1px solid var(--line); color:var(--soft); }
+  th { background:var(--bg-2); color:var(--gold); font-family:'Inter',sans-serif; font-size:11px; letter-spacing:0.1em; text-transform:uppercase; font-weight:500; }
+  .num-section { font-family:'Inter',sans-serif; color:var(--gold); font-size:12px; letter-spacing:0.3em; text-transform:uppercase; margin-top:60px; margin-bottom:-8px; }
+  .pull { font-size:22px; line-height:1.45; color:var(--text); font-style:italic; margin:28px 0; padding:0 16px; }
+  .mission { margin:28px 0; padding:28px 32px; background:#0f0f15; border:1px solid var(--gold-dark); }
+  .mission h4 { margin-top:0; color:var(--gold-soft); font-size:14px; letter-spacing:0.15em; }
+  .mission .label { display:inline-block; font-family:'Inter',sans-serif; font-size:10px; letter-spacing:0.3em; color:var(--gold); text-transform:uppercase; margin-bottom:6px; }
+  .mission strong { color:var(--gold-soft); }
+  footer { margin-top:120px; padding:80px 32px 60px; background:var(--bg-2); border-top:1px solid var(--line); text-align:center; }
+  footer .footer-meta { color:var(--muted); font-size:12px; letter-spacing:0.25em; text-transform:uppercase; }
+  footer .signers { margin:24px 0 12px; font-size:18px; color:var(--gold-soft); font-style:italic; font-family:'Crimson Pro',serif; }
+  .anchor-jump { display:block; height:1px; margin-top:-40px; padding-top:40px; }
+  .badge-previa { display:inline-block; padding:6px 14px; border:1px solid var(--gold-dark); color:var(--gold); font-family:'Inter',sans-serif; font-size:11px; letter-spacing:0.3em; text-transform:uppercase; margin-top:18px; }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="kicker">Mentoria Cirurgião Particular Premium</div>
+  <h1>Playbook <span>PREMIUM</span></h1>
+  <p class="subtitle">A jornada do cirurgião que decide deixar de ser pato e tornar-se águia. Em três pilares: <strong>PRE</strong> · <strong>MI</strong> · <strong>UM</strong>.</p>
+  <div class="meta">Patrick Suyti · Dr. Mateus Jeronimo</div>
+  <span class="badge-previa">Prévia · V2</span>
+</header>
+
+<main class="container">
+
+<!-- BOAS-VINDAS -->
+<section style="margin-top:80px;">
+  <p class="num-section">Carta de boas-vindas</p>
+  <h2 style="margin-top:8px;">Bem-vindo, doutor</h2>
+
+  <p>Você acaba de entrar na <strong>Mentoria Cirurgião Particular Premium</strong> — a mentoria que une vendas comportamentais e prática cirúrgica de elite numa só metodologia. Este playbook é o seu mapa. Não é um curso teórico. É o passo a passo absoluto da transformação que vai acontecer com você nos próximos meses.</p>
+
+  <p>Quem fala aqui são duas vozes que caminham em pé de igualdade: <strong>Patrick Suyti</strong>, com 15 anos de vendas, marketing e negócios, treinou mais de 50 mil pessoas em vendas; e <strong>Dr. Mateus Jeronimo</strong>, cirurgião que decidiu sair do convênio, virou empresário do próprio nome e hoje lidera o Programa Quadril 360, fechando 90% dos pacientes que sentam à sua frente.</p>
+
+  <blockquote>
+    "É óbvio que a gente vai falar de dinheiro, de valores. Mas o principal é a liberdade."
+    <span class="cite-author">— Patrick Suyti · Aula 1</span>
+  </blockquote>
+
+  <p>Se você está aqui, tomou talvez a decisão mais acertada da sua vida. Em poucos meses, sua realidade estará totalmente transformada. Vamos juntos.</p>
+</section>
+
+<div class="toc">
+  <h4>Sumário</h4>
+  <ol>
+    <li><a href="#metodo">O Método PREMIUM</a></li>
+    <li><a href="#escala">A Escala CPP — onde você está</a></li>
+    <li><a href="#pre">Pilar I · PRE</a></li>
+    <li><a href="#postura">P · Postura Premium</a></li>
+    <li><a href="#reposicionamento">R · Reposicionamento</a></li>
+    <li><a href="#encantamento">E · Encantamento do Produto</a></li>
+    <li><a href="#mi">Pilar II · MI</a></li>
+    <li><a href="#marketing">M · Marketing de Atração</a></li>
+    <li><a href="#inteligencia">I · Inteligência Comercial e Emocional</a></li>
+    <li><a href="#um">Pilar III · UM</a></li>
+    <li><a href="#unidade">U · Unidade de Negócio</a></li>
+    <li><a href="#multiplicacao">M · Multiplicação</a></li>
+    <li><a href="#jornada">Jornada de 12 Meses</a></li>
+    <li><a href="#mentoria">Como aproveitar a Mentoria</a></li>
+  </ol>
+</div>
+
+<!-- METODO -->
+<section><span class="anchor-jump" id="metodo"></span>
+  <p class="num-section">§ 01</p>
+  <h2>O Método PREMIUM</h2>
+
+  <p>Toda transformação exige um método. Ingredientes soltos na mesa não viram bolo — viram bagunça. Quando minha avó aprendeu a fazer bolo, ela seguia a receita. Olhava e fazia. Dez vezes. Depois que dominou, começou a temperar diferente — Nutella com morango, criatividade. <strong>Você só improvisa depois de dominar o método. Antes, é confusão.</strong></p>
+
+  <p>O método PREMIUM se organiza em <strong>sete letras</strong> agrupadas em <strong>três pilares estruturais</strong>:</p>
+
+  <table>
+    <thead><tr><th>Pilar</th><th>Letras</th><th>O que é</th></tr></thead>
+    <tbody>
+      <tr><td><strong>PRE</strong></td><td>P · R · E</td><td>Postura · Reposicionamento · Encantamento. <em>A fundação.</em></td></tr>
+      <tr><td><strong>MI</strong></td><td>M · I</td><td>Marketing de Atração · Inteligência Comercial e Emocional. <em>O motor.</em></td></tr>
+      <tr><td><strong>UM</strong></td><td>U · M</td><td>Unidade de Negócio · Multiplicação. <em>A empresa.</em></td></tr>
+    </tbody>
+  </table>
+
+  <p class="pull">"Tudo começa em P. Se você não acredita que merece cobrar premium, nada do restante vai funcionar. É de dentro pra fora." — Mateus</p>
+
+  <p>A ordem não é decorativa. É natural. Sem postura ajustada, marketing vira maquiagem. Sem produto encantado, tráfego pago vira prejuízo. Sem inteligência comercial, lead chega e vira fantasma. Sem unidade de negócio, sucesso vira saturação. Sem multiplicação, o cirurgião ainda é o único fazedor. <strong>Cada pilar pavimenta o seguinte.</strong></p>
+</section>
+
+<hr/>
+
+<!-- ESCALA -->
+<section><span class="anchor-jump" id="escala"></span>
+  <p class="num-section">§ 02</p>
+  <h2>A Escala CPP — onde você está hoje</h2>
+
+  <p>Antes de qualquer mudança, você precisa de consciência exata de onde está. Sem isso, qualquer caminho serve — e nenhum leva pra lugar nenhum. Usamos quatro animais como cartografia honesta. Não é classificação de valor humano. É diagnóstico de estágio.</p>
+
+  <h3>Pato — sobrevivência</h3>
+  <p>Pato nem voa, nem nada, nem anda direito. Faz tudo um pouco. É o cirurgião no plantão de R$ 1.200, 12 horas mal dormidas, cirurgias do convênio por R$ 500-800. Fatura entre R$ 20-40k/mês. Instagram fechado ou abandonado. Acha que cobrar caro é trair o juramento. Compara-se com colegas na mesma situação e considera normal. <strong>Olha pra cima e a luz parece longe.</strong></p>
+
+  <blockquote>
+    "Você sabia que o ovo do pato é 15 vezes mais nutritivo que o ovo da galinha? Mas a galinha cacareja. Não é só sobre fazer a cirurgia — é sobre mostrar pra sociedade quem você é."
+    <span class="cite-author">— Patrick · Aula 3</span>
+  </blockquote>
+
+  <h3>Urubu — prisão dourada</h3>
+  <p>Urubu já voa muito bem, é pássaro grande, agenda cheia, opera bastante. <strong>Porém, só come carniça</strong> — preço quem decide é o convênio, é escolhido pela lista alfabética. Tabela de 2010, material ruim, R$ 100-120 a consulta. Faz 400 atendimentos/mês. Quando o dinheiro cai na conta parece mágico — não sobra. <em>Praticamente paga pra trabalhar.</em> Acredita que pra ganhar mais precisa aumentar o volume. <strong>É o estágio mais perigoso</strong>: faturamento maior, dívida maior, narrativa de "daqui a pouco saio do plano" que dura 20 anos.</p>
+
+  <h3>Gavião — transição</h3>
+  <p>Gavião já tem pezinho no particular. Já largou o convênio (ou está largando). Sabe voar mas não conhece o campo. Não dá o preço da cirurgia em consulta — pede pra secretária mandar PDF. Posta Instagram, mas engajamento baixo. Já contratou empresa de marketing — está lascado. Cobra cirurgia de R$ 10-15k. Se paciente pede desconto, faz por R$ 2-3k. Pode faturar R$ 100k num mês e R$ 20k no seguinte. <strong>É falta de merecimento e de sistema.</strong></p>
+
+  <blockquote>
+    "Não adianta ligar uma torneira de marketing sendo que seu balde está cheio de furo."
+    <span class="cite-author">— Patrick · Aula 5</span>
+  </blockquote>
+
+  <h3>Águia — soberania</h3>
+  <p>Águia já passou por tudo. Conhece o campo, a bola, o jogo. Sabe atrair, converter, passar preço, gerar desejo. Cobra equipe, gerencia marketing. Tem motor de atração de paciente premium — sistemática com time, script, ambiente. Fatura R$ 100-500k+/mês. <strong>Tem previsibilidade.</strong> Mês que vem quer ganhar mais? Não — vai viajar com a família. <em>Liberdade de agenda é o luxo final.</em></p>
+
+  <div class="mission">
+    <span class="label">Missão · Diagnóstico · 1 dia</span>
+    <h4>Onde você está agora?</h4>
+    <ol class="steps">
+      <li>Imprima esta página da escala. Leia cada perfil duas vezes.</li>
+      <li>Anote num caderno: faturamento mensal médio dos últimos 6 meses · % vinda de plano vs particular · ticket médio das suas 3 cirurgias mais frequentes · quantos plantões por mês · quantas horas você trabalha por semana.</li>
+      <li>Marque qual perfil é o seu hoje, com 1 frase explicando.</li>
+      <li>Marque qual perfil é o seu objetivo em 12 meses.</li>
+      <li>Leve esse diagnóstico pra sua primeira reunião individual com a gente.</li>
+    </ol>
+  </div>
+</section>
+
+<hr/>
+
+<!-- ============= PILAR I PRE ============= -->
+<div class="pillar-banner"><span class="anchor-jump" id="pre"></span>
+  <div class="pillar-tag">Pilar I</div>
+  <h2 style="color:var(--gold-soft);">PRE</h2>
+  <p>Postura · Reposicionamento · Encantamento.<br/>É o cirurgião antes do paciente entrar na sala. Sem isso, o resto é maquiagem.</p>
+</div>
+
+<!-- POSTURA -->
+<section><span class="anchor-jump" id="postura"></span>
+  <p class="num-section">§ P · 03</p>
+  <h2>P · Postura Premium</h2>
+
+  <p>Antes de mudar faturamento, agenda, equipe, clínica — a primeira coisa que muda é <strong>seu comportamento e sua mentalidade</strong>. Você não consegue mudar o mundo sem antes mudar a si mesmo. O problema não é técnico — técnica você tem. O problema é de <em>identidade</em> e de como você se apresenta.</p>
+
+  <h3>1ª Mentalidade · Extrema Responsabilidade</h3>
+  <p>Você é o ator principal da sua história. Tudo que acontece com você é sua responsabilidade. Não é o convênio. Não é a cidade pequena. Não é a secretária. Não é a esposa. <strong>Quando eu terceirizo a culpa, eu não preciso mudar — e sim, você precisa mudar.</strong></p>
+
+  <p>Cirurgião tem extrema responsabilidade quando opera — vidas na mão. Mas quando se trata da própria vida, terceiriza. Acabar com a síndrome do vira-lata é o primeiro passo.</p>
+
+  <blockquote>
+    "Sua vida tem que ser como o Waze. O destino está lá. Pode ter pedágio, pode ter alagamento, pode desviar a rota — mas o Waze nunca te diz que não vai dar pra chegar. Não é fazer pra ver se dá certo. É fazer ATÉ dar certo."
+    <span class="cite-author">— Patrick · Aula 8</span>
+  </blockquote>
+
+  <h3>2ª Mentalidade · Como lidar com dinheiro</h3>
+  <p>Médico vive em confronto com dinheiro. "Se eu ajudo o paciente, como eu vou receber?" Vem da faculdade — dinheiro é sujo, vai lavar a mão. Da escassez já vem essa relação. <strong>Dinheiro é só um meio. Sua vida gira a energia. Dinheiro é consequência.</strong></p>
+
+  <p>Quanto vale devolver autoestima? Devolver movimento, trabalho, segurança, vida, felicidade? Você promove o bem mais importante: a saúde. <em>Sem saúde, só tem 1 problema.</em> Em vendas, o primeiro passo é entender a dor. Médico já vem com dor declarada — área médica é a mais fácil de vender.</p>
+
+  <h3>Postura física e ambiental</h3>
+  <p>Postura não é arrogância. É domínio. É a serenidade de quem sabe o que vale e não precisa provar.</p>
+  <ul>
+    <li><strong>Olhar firme</strong>, sem hostilidade. Voz pausada. Cadência.</li>
+    <li><strong>Celular fora da consulta.</strong> Presença total ao paciente.</li>
+    <li><strong>Vestimenta:</strong> 3 combinações fixas, bem cortadas. Sem joia chamativa.</li>
+    <li><strong>Ambiente:</strong> mesa limpa, iluminação âmbar, perfume sutil, quadro escolhido com intenção.</li>
+    <li><strong>Rotina não-negociável:</strong> sono 7h reais · movimento 4-5×/semana · proteína em todas as refeições · 30 min de leitura/dia · 10 min de silêncio/dia.</li>
+  </ul>
+
+  <div class="mission">
+    <span class="label">Missão · Postura · 30 dias</span>
+    <h4>Calibrar o cirurgião premium em você</h4>
+    <ol class="steps">
+      <li><strong>Dia 1-3:</strong> grave 3 consultas (com consentimento). Reveja sozinho. Anote: cumprimento, postura corporal, contato visual, presença do celular, ritmo de fala, quantas vezes você interrompeu o paciente.</li>
+      <li><strong>Dia 4-10:</strong> implemente UM ajuste comportamental. Escolha "celular fora da sala" OU "primeiros 90 segundos só escutando, sem interromper". Repita por 7 dias.</li>
+      <li><strong>Dia 11-17:</strong> implante a rotina mínima (sono · movimento · leitura · silêncio). Marque com X em papel — não em app. Não se julgue se falhar; volte.</li>
+      <li><strong>Dia 18-24:</strong> auditoria de extrema responsabilidade. Toda vez que atribuir um problema a alguém externo, anote. No domingo, reformule cada item começando com "eu".</li>
+      <li><strong>Dia 25-30:</strong> ritual diário de 5 min ao final do dia: 3 vitórias · 1 falha · 1 lição. Levar planilha consolidada para a sua próxima individual.</li>
+    </ol>
+  </div>
+</section>
+
+<hr/>
+
+<!-- REPOSICIONAMENTO -->
+<section><span class="anchor-jump" id="reposicionamento"></span>
+  <p class="num-section">§ R · 04</p>
+  <h2>R · Reposicionamento</h2>
+
+  <p><strong>Se o mercado não sabe quem você é, você não existe.</strong> Posicionamento é guardar lugar na mente das pessoas. No mercado, você não compra "palha de aço" — compra Bombril. Não faz a barba com lâmina — faz com Gillette. Essas marcas ocuparam um lugar específico na cabeça do consumidor. <em>O cirurgião premium ocupa um lugar específico na cabeça do paciente.</em></p>
+
+  <blockquote>
+    "Posicionamento é o alinhamento entre o que você é e o que as pessoas sabem que você é."
+    <span class="cite-author">— Patrick · Aula 10</span>
+  </blockquote>
+
+  <h3>Renner ≠ Gucci</h3>
+  <p>Quando você entra numa Renner, tem um formato — um público, uma conversa. Quando você entra numa Gucci ou Louis Vuitton, é outro ambiente, outra luz, outro cheiro, outro vendedor. <strong>Você nunca vai ver "promoção do mês" na vitrine da Chanel.</strong> A pessoa compra o valor e o posicionamento que você transmite.</p>
+
+  <p>Não adianta cobrar R$ 1.200 na consulta com jaleco amassado, bagunça atrás da mesa, áudio ruim, atendimento péssimo. Tudo precisa conversar.</p>
+
+  <h3>Os 5 vetores do reposicionamento</h3>
+  <ul>
+    <li><strong>Redes sociais</strong> — bio específica (não "ortopedista" — "Ortopedista especialista em quadril"), grade coerente, 2-3 reels/semana, conteúdo educacional + prova social + bastidor + autoridade.</li>
+    <li><strong>Vestimenta</strong> — 3 combinações fixas. Compre uma vez bem.</li>
+    <li><strong>Voz, olhar, presença corporal</strong> — pode treinar com fonoaudiologia, oratória.</li>
+    <li><strong>Amplificação</strong> — entrevistas em mídia regional, palestras em congressos, podcasts, sociedades médicas.</li>
+    <li><strong>Elevação</strong> — círculos, ambientes e hábitos que elevam a média. Almoçar com cirurgiões resignados não eleva.</li>
+  </ul>
+
+  <h3>Como gravar conteúdo</h3>
+  <p>Os melhores conteúdos são <strong>extremamente espontâneos</strong>. Mentira não se sustenta — cheira mal. Pacientes são como cães farejadores: sentem o cheiro. Não tente parecer o que você não é. Mostre o que você faz, como faz e a transformação que entrega.</p>
+
+  <blockquote>
+    "Cirurgião não faz dancinha. Se um dia fez, peça desculpas a Deus e pare."
+    <span class="cite-author">— Patrick · Aula 3</span>
+  </blockquote>
+
+  <p class="pull">"O que me assusta não é o barulho dos maus. É o silêncio dos bons." — Martin Luther King</p>
+
+  <p>Quantos cirurgiões extraordinários estão deixando de ajudar vidas porque não se posicionaram, enquanto pessoas com técnica inferior, intenção ruim, estão prosperando? <strong>A culpa do paciente não ter fechado com você é sua.</strong></p>
+
+  <div class="mission">
+    <span class="label">Missão · Reposicionamento · 60 dias</span>
+    <h4>Reconstrua sua presença pública</h4>
+    <ol class="steps">
+      <li><strong>Semana 1:</strong> auditoria. Pegue seu Instagram e finge que é seu próprio paciente. Pagaria R$ 1.500 em consulta de quem você está vendo? Anote tudo que está abaixo do nível desejado. Liste 3 ajustes prioritários.</li>
+      <li><strong>Semana 2:</strong> bio + foto + destaques. Bio específica em 1 frase. Foto profissional fundo neutro. Destaques com identidade visual unificada.</li>
+      <li><strong>Semana 3-4:</strong> calendário de conteúdo. 12 posts + 8 reels para os próximos 30 dias, divididos em 4 pilares (educação · prova social · bastidor · autoridade).</li>
+      <li><strong>Semana 5:</strong> vestimenta. Compre (se necessário) 3 combinações que viram suas peças de trabalho.</li>
+      <li><strong>Semana 6:</strong> grave-se em consulta. Trabalhe um elemento por semana: olhar, voz, postura.</li>
+      <li><strong>Semana 7-8:</strong> ative amplificação. 5 e-mails para podcasts/portais oferecendo-se como convidado. Inscreva-se em 1 evento da especialidade. Procure 1 parceria formal.</li>
+    </ol>
+  </div>
+</section>
+
+<hr/>
+
+<!-- ENCANTAMENTO -->
+<section><span class="anchor-jump" id="encantamento"></span>
+  <p class="num-section">§ E · 05</p>
+  <h2>E · Encantamento do Produto</h2>
+
+  <p><strong>Ninguém paga premium por algo sem nome ou sem alma.</strong> Quando você não oferece algo diferente, você concorre por preço — vira mais um. Encantamento não é embalagem utilitária. É estético, emocional, magnético: o produto com alma. É o nome que ressoa, a estética que seduz, a narrativa que captura, o ritual que envolve.</p>
+
+  <h3>Procedimento ≠ Produto</h3>
+  <p>Procedimento é "artroplastia de quadril". Produto é o <strong>"Programa Quadril 360"</strong> — o método autoral do Mateus, com pré-operatório supervisionado, equipe, cirurgia, fisioterapia integrada, acompanhamento até o sexto mês. Tudo nomeado. Tudo desenhado para encantar. Tudo precificado em pacote.</p>
+
+  <p>Procedimento custa R$ 4.500 (tabela). Produto custa R$ 38.000. <em>O paciente não compara — porque não há outro Programa Quadril 360 na cidade dele.</em></p>
+
+  <blockquote>
+    "Você gosta de chocolate? Por que você não coloca chocolate no anzol quando vai pescar? Porque peixe não gosta de chocolate. Vendas é sobre o que o seu paciente gosta — não o que você gosta."
+    <span class="cite-author">— Patrick · Aula 11</span>
+  </blockquote>
+
+  <h3>Pedro e João no templo</h3>
+  <p>Pedro e João vão ao templo. Na porta tem um coxo pedindo dinheiro. Pedro fala: "não tenho ouro nem prata, mas o que eu tenho eu te dou — levanta e anda." O coxo pediu dinheiro. Pedro entregou saúde. <strong>O paciente busca uma coisa, mas precisa de outra.</strong> Sua função é entregar a transformação real, não o procedimento literal.</p>
+
+  <h3>Os 5 elementos do encantamento</h3>
+  <ol class="steps">
+    <li><strong>Naming</strong> — nome curto (2-5 palavras), evocativo da transformação, próprio, memorável. "Programa Caminhar de Novo", "Reset Vascular", "Densidade Capilar Total", "Quadril 360".</li>
+    <li><strong>Miniatura</strong> — PDF de 8-12 páginas OU vídeo de 5-7 min OU brochura impressa. Algo físico que o paciente leva da consulta.</li>
+    <li><strong>Storytelling 7 passos</strong> — paciente (personagem) · problema · você (guia) · plano · ação · fracasso (se nada for feito) · sucesso (transformação).</li>
+    <li><strong>Antes/depois narrativo</strong> — descrever 3 minutos a dor atual antes de tocar na solução. Nomear a dor melhor do que ele sabia nomear.</li>
+    <li><strong>Pacote PMG</strong> — sempre dê 3 opções. McDonald's: casquinha P R$ 10, M R$ 12 (isca), G R$ 15 (parece compensar). O M cumpre o papel de fazer o G parecer óbvio.</li>
+  </ol>
+
+  <h3>Vocabulário premium</h3>
+  <table>
+    <thead><tr><th>Não fale</th><th>Fale</th></tr></thead>
+    <tbody>
+      <tr><td>Cobrar</td><td>Investimento</td></tr>
+      <tr><td>Consulta</td><td>Avaliação inicial / Encontro de diagnóstico</td></tr>
+      <tr><td>Cirurgia</td><td>Intervenção / Procedimento</td></tr>
+      <tr><td>Marcar</td><td>Agendar / Reservar</td></tr>
+      <tr><td>Voltar</td><td>Checkpoint de evolução</td></tr>
+      <tr><td>"Tô caro"</td><td>"Entendo. Me conta o que faria isso valer pra você"</td></tr>
+    </tbody>
+  </table>
+
+  <p class="pull">"Você fez todo o encantamento. Na hora do preço fala 'minha secretária vai te mandar PDF'. Meu Deus do céu — perdeu. Ninguém vai transmitir o valor do que você faz tão bem quanto você mesmo." — Mateus</p>
+
+  <div class="mission">
+    <span class="label">Missão · Encantamento · 45 dias</span>
+    <h4>Encante seus 3 produtos principais</h4>
+    <ol class="steps">
+      <li><strong>Semana 1:</strong> mapeie suas 3 ofertas mais frequentes (procedimentos que você mais faz e que pagam mais). Identifique o filé.</li>
+      <li><strong>Semana 2:</strong> nomeie cada uma. Trabalhe 5-10 opções por oferta. Teste em voz alta. Escolha a que ressoa.</li>
+      <li><strong>Semana 3:</strong> escreva o storytelling de cada produto na estrutura de 7 passos.</li>
+      <li><strong>Semana 4:</strong> produza miniatura (PDF de 8-12 páginas ou vídeo de 5-7 min).</li>
+      <li><strong>Semana 5-6:</strong> integre o vocabulário premium em todas as comunicações (site, Instagram, fala em consulta, scripts da equipe).</li>
+      <li><strong>Semana 7:</strong> teste o produto encantado em 5 pacientes reais. Compare a taxa de fechamento com o mês anterior. Leve o resultado para a próxima individual.</li>
+    </ol>
+  </div>
+</section>
+
+<hr/>
+
+<!-- ============= PILAR II MI ============= -->
+<div class="pillar-banner"><span class="anchor-jump" id="mi"></span>
+  <div class="pillar-tag">Pilar II</div>
+  <h2 style="color:var(--gold-soft);">MI</h2>
+  <p>Marketing de Atração · Inteligência.<br/>Como o paciente certo chega — e o que acontece quando ele chega.</p>
+</div>
+
+<!-- MARKETING -->
+<section><span class="anchor-jump" id="marketing"></span>
+  <p class="num-section">§ M · 06</p>
+  <h2>M · Marketing de Atração</h2>
+
+  <p><strong>Tem muita diferença entre "marketing" e "Marketing de Atração".</strong> Não é interromper o paciente — é construir o ímã que faz o paciente certo procurar você. Postura de convencimento de leads: marketing precisa trazer conversão direta. <em>Outdoor não conta lead. Anúncio que vira consulta, conta.</em></p>
+
+  <blockquote>
+    "Você não precisa que as pessoas te vejam. Precisa que as pessoas certas vejam o seu conteúdo."
+    <span class="cite-author">— Patrick · Aula 7</span>
+  </blockquote>
+
+  <h3>A parábola da babá</h3>
+  <p>Você está na praia. Contratou babá pra cuidar do seu filho. A babá entra com seu filho na água. Você fala: "não é minha responsabilidade, paguei pra ela". Daqui a pouco a babá e o filho se afogando. <strong>Não é porque você pagou uma agência que ela vai cuidar do seu filho.</strong> Seu Instagram é seu filhinho. Olhe pras métricas. Cobre o time.</p>
+
+  <h3>Caro = sem ROI</h3>
+  <p>Caro é aquilo que não dá retorno. Custou R$ 1 milhão e voltou R$ 3 milhões — barato. Custou R$ 1 mil e não voltou nada — prejuízo. <strong>Mateus já gastou R$ 18.000 em mídia num mês com zero marcações de consulta.</strong> Um carro inteiro. Aprendeu na pele: não delegue sem dominar.</p>
+
+  <h3>Os 4 canais</h3>
+  <table>
+    <thead><tr><th>Canal</th><th>O que é</th><th>Tempo de retorno</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Tráfego pago</strong></td><td>Meta Ads (Instagram + Facebook), Google Ads</td><td>30-90 dias</td></tr>
+      <tr><td><strong>Orgânico</strong></td><td>Conteúdo em redes próprias (2-3 reels/semana)</td><td>6-18 meses</td></tr>
+      <tr><td><strong>Mesa / Ambiente</strong></td><td>Presença em mesas, eventos, parcerias</td><td>3-12 meses</td></tr>
+      <tr><td><strong>Atração via terceiros</strong></td><td>Indicação de paciente · mídia · parceiro</td><td>contínuo</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Estrutura mínima de marketing de atração</h3>
+  <p><strong>Página de vendas</strong> + <strong>anúncio direcionando pra ela</strong> + <strong>lead caindo no WhatsApp do time</strong> + <strong>script de atendimento</strong> + <strong>recepção de qualidade</strong> + <strong>clínica congruente</strong>. Cada ponto comunicando a mesma coisa. Quem não tem essa estrutura não está fazendo marketing — está morrendo.</p>
+
+  <h3>Cidade pequena = vantagem</h3>
+  <p>Médico do interior diz: "minha cidade é pequena". Errado. <strong>Quanto menor a cidade, mais fácil virar referência.</strong> Mateus virou referência em Santos antes de São Paulo — concorrência menor. Sua cidade tem no mínimo 10.000 pessoas com a dor que você resolve. SUS atende 1.000. Plano atende 100. Você atende 10. Ainda não atendeu nem essas 10.</p>
+
+  <h3>Migração convênio → particular</h3>
+  <ol class="steps">
+    <li><strong>Mês 1-2:</strong> mapeie sua receita atual por canal (cada plano, cirurgia, consulta).</li>
+    <li><strong>Mês 3:</strong> identifique o plano de menor margem. Esse é o primeiro alvo.</li>
+    <li><strong>Mês 4-6:</strong> abra 1 dia/semana só pra particular. Concentra marketing nesse dia.</li>
+    <li><strong>Mês 6-9:</strong> se o dia particular consolidou, abra um segundo. Reduz 20-30% do plano fraco.</li>
+    <li><strong>Mês 12-18:</strong> 50/50.</li>
+    <li><strong>Mês 18-24:</strong> 70/30.</li>
+    <li><strong>Mês 24+:</strong> 100% particular ou só planos premium escolhidos por você.</li>
+  </ol>
+
+  <h3>Script de WhatsApp (resposta em até 15 min)</h3>
+  <div class="aside">
+    <div class="kicker">Mensagem 1</div>
+    <p style="margin:0; font-style:italic; color:var(--text);">"Olá [nome]! Sou [equipe] do Dr. [sobrenome]. Recebi sua mensagem. Pra agilizar, me conta brevemente: o que está te incomodando, há quanto tempo, e o que você já tentou? Isso me ajuda a direcionar você pro caminho certo."</p>
+  </div>
+  <div class="aside">
+    <div class="kicker">Mensagem 2 — após resposta</div>
+    <p style="margin:0; font-style:italic; color:var(--text);">"Entendi, [nome]. [Reflete a dor em 1 frase]. O Dr. [sobrenome] tem um programa específico pra esse perfil — o Programa [Nome]. Antes de te passar valores, ele faz questão de uma avaliação inicial. Tenho [dia X] às [hora] ou [dia Y] às [hora]. Qual fica melhor?"</p>
+  </div>
+  <p><strong>Regra inegociável:</strong> nunca passe valor de cirurgia por WhatsApp antes da consulta.</p>
+
+  <div class="mission">
+    <span class="label">Missão · Marketing de Atração · 90 dias</span>
+    <h4>Ative o motor de aquisição</h4>
+    <ol class="steps">
+      <li><strong>Semana 1-2:</strong> contrate ou alinhe o gestor de tráfego (com material da plataforma + aulas do Lucas).</li>
+      <li><strong>Semana 2-3:</strong> crie a página de vendas do produto-filé. Estrutura: dor · transformação · método nomeado · prova · CTA.</li>
+      <li><strong>Semana 3-4:</strong> defina investimento mínimo de R$ 5-8k/mês (campanha de captura + conteúdo + remarketing).</li>
+      <li><strong>Semana 4-6:</strong> implemente script de WhatsApp. Treine equipe a responder em &lt;15 min.</li>
+      <li><strong>Semana 6-12:</strong> reunião semanal com gestor de tráfego, olhando: leads totais · custo por lead (CPL) · % de leads que viram consulta · % de consulta que vira fechamento.</li>
+      <li><strong>Semana 12:</strong> avaliar ROI. Se positivo, escalar 30-50%. Se negativo, ajustar antes de gastar mais.</li>
+    </ol>
+  </div>
+</section>
+
+<hr/>
+
+<!-- INTELIGENCIA -->
+<section><span class="anchor-jump" id="inteligencia"></span>
+  <p class="num-section">§ I · 07</p>
+  <h2>I · Inteligência Comercial e Emocional</h2>
+
+  <p>O paciente chegou. Marketing fez o trabalho — agora começa o seu. Inteligência é tudo o que acontece entre o paciente entrar no seu universo e o paciente fechar a cirurgia. Cirurgião pato terceiriza pra "intuição". Cirurgião águia trata como engenharia.</p>
+
+  <h3>Estado interno do cirurgião</h3>
+  <p>Cirurgião que atende plantão muitas vezes vira veterinário — tratando paciente como boi, no automático. Pra ir pro particular premium, o estado interno precisa mudar. <strong>Postura. Forma de falar. Cadência. Presença.</strong></p>
+
+  <h3>A chinesinha — quem recebe seu lead</h3>
+  <p>A primeira pessoa que toca o paciente decide se ele sente que entrou num lugar premium ou comum. Secretária, atendente, recepcionista, gestora de relacionamento. <strong>Inteligência comercial começa nela.</strong> Sem treinamento, ela compete por preço — você vira mais um.</p>
+
+  <h3>Tríade da Conexão Premium (toda consulta)</h3>
+  <ol class="steps">
+    <li><strong>Café/quebra de gelo</strong> — oferecer água, café, chá ao paciente que entra. Em todas as culturas, compartilhar comida é rito de pertencimento. Custa R$ 3, vale R$ 30 mil.</li>
+    <li><strong>Captar o motivo emocional</strong> — pergunte além do declarado. "E o que isso tem te impedido de fazer?" "E se nada mudar daqui a 5 anos, como você imagina sua vida?" "O que te trouxe aqui hoje, e não há 6 meses?"</li>
+    <li><strong>Acolher · Entender · Conectar</strong> — primeiros 90 segundos só ouvindo. Repita a história dele com palavras suas. Só então ligue ao seu trabalho: "a gente atende muito esse perfil — o Programa [X] foi pensado exatamente pra isso".</li>
+  </ol>
+
+  <h3>Apresentação na consulta — 6 passos</h3>
+  <ol class="steps">
+    <li><strong>Diagnóstico nomeado</strong> — traduza o achado clínico em linguagem do paciente.</li>
+    <li><strong>Cenário de inação</strong> — o que acontece se nada for feito.</li>
+    <li><strong>Apresentação do produto</strong> — o programa nomeado, com fases.</li>
+    <li><strong>Investimento</strong> — diga o valor sem voz baixa, sem pedir desculpas. "O investimento total é R$ 38.000. Não é o mais barato. É o que considero correto pelo trabalho que faço."</li>
+    <li><strong>Pausa e silêncio</strong> — depois do preço, cale-se. 15-45 segundos. Quem fala primeiro, perde.</li>
+    <li><strong>Resposta a objeções</strong> — abaixo.</li>
+  </ol>
+
+  <h3>5 objeções clássicas e como tratar</h3>
+
+  <h4>"Tá caro"</h4>
+  <p><strong>Não:</strong> defender o preço. Comparar. Oferecer desconto.<br/>
+  <strong>Sim:</strong> "Entendo. Quando você diz que tá caro, é em relação ao quê especificamente — dúvida sobre o resultado, sobre o seu orçamento, sobre o timing?"</p>
+
+  <h4>"Vou pensar / vou conversar com a família"</h4>
+  <p><strong>Não:</strong> deixar ir embora sem próximo passo.<br/>
+  <strong>Sim:</strong> "Faz sentido. O que você precisa ver junto com a família? Posso reservar [data] como nosso checkpoint."</p>
+
+  <h4>"O outro médico cobrou metade"</h4>
+  <p><strong>Não:</strong> criticar o outro. Baixar preço.<br/>
+  <strong>Sim:</strong> "Cada cirurgião decide o que cobra com base no que entrega. O programa do outro inclui o quê — equipe, acompanhamento, fisioterapia, retornos?"</p>
+
+  <h4>"Convênio cobre?"</h4>
+  <p><strong>Não:</strong> entrar em discussão.<br/>
+  <strong>Sim:</strong> "Não. O motivo não é o valor — é o controle de qualidade. Pelo convênio eu não tenho autonomia sobre material, equipe, tempo. No programa particular eu controlo tudo."</p>
+
+  <h4>"Me passa por WhatsApp depois"</h4>
+  <p><strong>Não:</strong> aceitar. <strong>Sim:</strong> "Faço questão de fechar com você aqui. Pra essa decisão prefiro que você saia daqui com clareza. Tem alguma dúvida que ainda esteja te impedindo de decidir hoje?"</p>
+
+  <blockquote>
+    "Cliente solta: 'achei que era mais caro'. Ufa, que bom que é só R$ 50.000! Acontece com frequência — não é sobre o valor, é sobre a transformação."
+    <span class="cite-author">— Mateus · Aula 12</span>
+  </blockquote>
+
+  <h3>Atitudes mentais do cirurgião que fecha</h3>
+  <ul>
+    <li><strong>Postura de oferta, não de pedido.</strong> Você não pede dinheiro. Oferece transformação.</li>
+    <li><strong>Certeza serena.</strong> Quem tem dúvida quebra a venda.</li>
+    <li><strong>Indiferença pelo fechamento individual.</strong> Quer? Sim. Precisa? Não. Indiferença vende.</li>
+    <li><strong>Empatia sem identificação.</strong> Você se importa, mas não vira o paciente.</li>
+  </ul>
+
+  <div class="mission">
+    <span class="label">Missão · Inteligência · 60 dias</span>
+    <h4>Treine sua equipe e a si mesmo</h4>
+    <ol class="steps">
+      <li><strong>Semana 1:</strong> reunião com a equipe — apresentar o glossário premium e a tríade da conexão. Treinar respostas iniciais de WhatsApp.</li>
+      <li><strong>Semana 2-3:</strong> role-play das 5 objeções. Você no papel de paciente. Equipe responde. Você corrige.</li>
+      <li><strong>Semana 4:</strong> implemente os 6 passos de apresentação em todas as suas consultas. Anote taxa de fechamento.</li>
+      <li><strong>Semana 5-6:</strong> reunião semanal de 30 min com equipe. Cada semana, 1 caso real revisado em grupo.</li>
+      <li><strong>Semana 7-8:</strong> compare a taxa de fechamento atual com o mês anterior. Levar o resultado pra individual.</li>
+    </ol>
+  </div>
+</section>
+
+<hr/>
+
+<!-- ============= PILAR III UM ============= -->
+<div class="pillar-banner"><span class="anchor-jump" id="um"></span>
+  <div class="pillar-tag">Pilar III</div>
+  <h2 style="color:var(--gold-soft);">UM</h2>
+  <p>Unidade de Negócio · Multiplicação.<br/>O cirurgião deixa de ser funcionário-de-si-mesmo. Vira empresário do próprio nome.</p>
+</div>
+
+<!-- UNIDADE -->
+<section><span class="anchor-jump" id="unidade"></span>
+  <p class="num-section">§ U · 08</p>
+  <h2>U · Unidade de Negócio</h2>
+
+  <p>Cirurgião tem cabeça de médico. Não tem visão de empresário. Não faz lista de custo. Não tem financeiro forte. <strong>Cirurgião → Empresário Cirurgião</strong> é a virada do pilar U. Você sai do papel de "médico que tem CNPJ" e vira "tenho empresa que sou médico".</p>
+
+  <h3>As 12 métricas mínimas (atualizadas mensalmente)</h3>
+  <ol>
+    <li>Receita bruta total</li>
+    <li>Receita por linha (Programa A vs B vs avaliação)</li>
+    <li>Ticket médio por paciente fechado</li>
+    <li>Custo total operacional (folha + estrutura + impostos)</li>
+    <li>Margem líquida (% sobre receita)</li>
+    <li>Investimento em marketing (R$ + % da receita)</li>
+    <li>CAC — custo de aquisição por paciente</li>
+    <li>Taxa de conversão da consulta (consulta → cirurgia)</li>
+    <li>Taxa de conversão do lead (lead → consulta)</li>
+    <li>Volume de cirurgias / mês</li>
+    <li>Volume de consultas / mês</li>
+    <li>Receita por hora trabalhada</li>
+  </ol>
+
+  <h3>Separação financeira — regra do salário</h3>
+  <p>Erro número 1 do gavião: misturar conta pessoal e empresa. Solução: você se paga um <strong>salário fixo mensal</strong>. Calcule seu custo pessoal real (12 meses) + 20% margem. Esse vira seu pró-labore fixo, dia 5 do mês. Tudo o que sobra na empresa fica na empresa.</p>
+
+  <h3>Controle</h3>
+  <p>Quem aprova despesas? Quem assina cheque? Quem libera cartão? Sem controle estruturado, despesas crescem invisíveis. Mínimo: contas a pagar revisadas semanalmente · conciliação bancária mensal · DRE fechada até dia 15 do mês seguinte · aprovação dupla para despesas acima de X.</p>
+
+  <h3>O Filé</h3>
+  <p>Em toda unidade de negócio existe um produto-âncora — o filé. Carrega 60-80% do lucro. É o que você protege. Marketing, equipe, métricas, storytelling — tudo gira em torno do filé. <strong>Não dilua oferecendo "tudo um pouco".</strong> Identifique o filé, seja o melhor naquilo, e os procedimentos secundários servem ao filé.</p>
+
+  <p class="pull">"Antes da escala vem a organização. Jesus, antes de fazer a multiplicação dos pães e peixes, falou: 'olha pro povo de 50 em 50 pessoas'." — Patrick</p>
+
+  <div class="mission">
+    <span class="label">Missão · Unidade de Negócio · 90 dias</span>
+    <h4>Vire empresário do seu próprio nome</h4>
+    <ol class="steps">
+      <li><strong>Semana 1-2:</strong> implementar painel das 12 métricas (planilha ou software). Definir quem é responsável por atualizar.</li>
+      <li><strong>Semana 3-4:</strong> calcular seu custo pessoal real e definir pró-labore fixo. Abrir conta separada se ainda não tem.</li>
+      <li><strong>Semana 5-6:</strong> primeira DRE mensal fechada. Reunião com cônjuge/sócio/contador.</li>
+      <li><strong>Semana 7-8:</strong> identificar o filé — o produto que carrega 60-80% do lucro. Decidir como protegê-lo.</li>
+      <li><strong>Semana 9-12:</strong> auditoria de despesas. Cortar tudo que não está retornando. Levar DRE consolidada à individual.</li>
+    </ol>
+  </div>
+</section>
+
+<hr/>
+
+<!-- MULTIPLICACAO -->
+<section><span class="anchor-jump" id="multiplicacao"></span>
+  <p class="num-section">§ M · 09</p>
+  <h2>M · Multiplicação</h2>
+
+  <p>Multiplicação é o pilar final. O cirurgião deixa, em definitivo, o teto de receita pessoal. Enquanto a receita depende de horas suas em sala, você tem teto. <strong>Multiplicação é como a águia se torna mais que uma águia.</strong></p>
+
+  <blockquote>
+    "Mas se você multiplica algo que é ruim, é um câncer. Célula ruim que se multiplica."
+    <span class="cite-author">— Mateus · Aula 7</span>
+  </blockquote>
+
+  <p>Antes da escala vem a organização. Por isso multiplicação é o último pilar — só faz sentido depois que PRE, MI e U estão sólidos.</p>
+
+  <h3>3 formas de multiplicar</h3>
+  <ol>
+    <li><strong>Multiplicar a área de atuação</strong> (escala vertical) — adicionar linhas de produto que aproveitam a estrutura existente. Cirurgião de quadril com filé consolidado adiciona "Programa Lipedema" usando a mesma equipe e ambiente. Regra: nova linha precisa aproveitar pelo menos 60% da estrutura existente.</li>
+    <li><strong>Multiplicar canais de aquisição</strong> (escala horizontal) — mesmo produto, mais portas. Domine Instagram → adicione Google → adicione YouTube → adicione podcast próprio. Não abra todos ao mesmo tempo.</li>
+    <li><strong>Multiplicar pessoas que executam</strong> (escala em time) — sócio cirurgião sênior · cirurgião associado por % · franquia metodológica · mentoria de cirurgiões. <strong>Nunca multiplique sem método documentado.</strong></li>
+  </ol>
+
+  <h3>Os 3 erros mortais</h3>
+  <ol>
+    <li><strong>Multiplicar antes de fundamentar.</strong> Multiplica problema.</li>
+    <li><strong>Multiplicar com sócio errado.</strong> 70% das sociedades médicas se desfazem em 5 anos por desalinhamento de visão.</li>
+    <li><strong>Multiplicar sem documentar o método.</strong> O que se multiplica é o caos.</li>
+  </ol>
+
+  <p class="pull">"Velocidade é consequência. Direção é decisão."</p>
+
+  <div class="mission">
+    <span class="label">Missão · Multiplicação · 12+ meses</span>
+    <h4>Plano de multiplicação consciente</h4>
+    <ol class="steps">
+      <li><strong>Mês 1-3:</strong> documentar o método autoral. Como você atende, opera, acompanha, vende. Em texto, vídeo ou PDF.</li>
+      <li><strong>Mês 4-6:</strong> escolher UMA das 3 formas de multiplicar. Não todas. Justificar a escolha com dados.</li>
+      <li><strong>Mês 7-12:</strong> piloto controlado. Testar a multiplicação em escala pequena. Medir resultado.</li>
+      <li><strong>Mês 13-24:</strong> escalar a forma validada. Continuar consolidando as outras antes de testá-las.</li>
+    </ol>
+  </div>
+</section>
+
+<hr/>
+
+<!-- JORNADA -->
+<section><span class="anchor-jump" id="jornada"></span>
+  <p class="num-section">§ 10</p>
+  <h2>Jornada de 12 Meses</h2>
+
+  <p>Os 12 meses da mentoria seguem uma ordem natural. Cada trimestre prioriza um conjunto de pilares, mas todos acontecem em paralelo conforme você avança.</p>
+
+  <table>
+    <thead><tr><th>Trimestre</th><th>Foco</th><th>Pilares ativos</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Q1 · Fundação</strong></td><td>Postura · Reposicionamento · Encantamento</td><td>PRE</td></tr>
+      <tr><td><strong>Q2 · Motor</strong></td><td>Marketing de Atração · Inteligência</td><td>MI (com PRE consolidando)</td></tr>
+      <tr><td><strong>Q3 · Estrutura</strong></td><td>Unidade de Negócio · Métricas</td><td>U (com MI rodando)</td></tr>
+      <tr><td><strong>Q4 · Multiplicação</strong></td><td>Linha de produto · novo canal · sócio</td><td>M (sobre os 3 anteriores)</td></tr>
+    </tbody>
+  </table>
+
+  <h3>O que esperar (sem promessa, com base nos mentorados ativos)</h3>
+  <p>Cirurgião que entra em estágio Gavião e executa o método com disciplina, em 12 meses tipicamente alcança:</p>
+  <ul>
+    <li>Ticket médio entre R$ 25-45k</li>
+    <li>Receita pessoal entre R$ 200-400k/mês</li>
+    <li>70-100% particular na agenda</li>
+    <li>Equipe estruturada (3-7 pessoas)</li>
+    <li>Marca regional consolidada</li>
+    <li>Primeira multiplicação iniciada</li>
+  </ul>
+
+  <p><strong>Resultado depende de execução.</strong> Quem executa 60% chega em 60% do resultado. Não há atalho — só consequência.</p>
+</section>
+
+<hr/>
+
+<!-- COMO USAR -->
+<section><span class="anchor-jump" id="mentoria"></span>
+  <p class="num-section">§ 11</p>
+  <h2>Como aproveitar a Mentoria</h2>
+
+  <p>Tudo que você precisa para a transformação está aqui. Mas o playbook é mapa — a mentoria é a viagem.</p>
+
+  <ul>
+    <li><strong>4 sessões individuais por ano.</strong> A cada 3 meses, acesso direto a Patrick + Mateus, sem limite de tempo. Pegue o que foi implementado, o que falta, o que precisa pros próximos 90 dias.</li>
+    <li><strong>Encontros semanais ao vivo.</strong> Reserva na agenda. Não falte. É onde você traz dúvidas, vê outros mentorados, troca, aprende. <em>"A vontade do mentor nunca pode ser maior do que a sua vontade de transformação."</em></li>
+    <li><strong>Grupo de WhatsApp.</strong> Mentorados + Patrick + Mateus + equipe. Dúvidas pontuais. Você não está sozinho.</li>
+    <li><strong>2 encontros presenciais por ano.</strong> Apertar a mão, abraçar, romper barreiras. VIP do VIP.</li>
+    <li><strong>Plataforma com 12 aulas-base gravadas.</strong> Assista 2-3 vezes. Fone, papel, caneta. Concentração total.</li>
+    <li><strong>Grupo Águia (faturamento R$ 100k+).</strong> Mastermind separado para os mentorados em estágio avançado.</li>
+  </ul>
+
+  <p class="pull">"Tem certeza, cirurgião? Use muito essa plataforma. Leve com seriedade. Vamos juntos."</p>
+</section>
+
+<hr/>
+
+<!-- ENCERRAMENTO -->
+<section>
+  <p class="num-section">Carta de encerramento</p>
+  <h2 style="margin-top:8px;">O cirurgião que decide</h2>
+
+  <p>Você foi treinado em medicina por 12 anos. Vai ser treinado em CPP por 12 meses. <strong>O que vier depois é seu.</strong></p>
+
+  <p>Esse playbook não é uma promessa. É um mapa. Você executa. A gente caminha junto. A transformação é inevitável pra quem segue o método. <em>Vambora.</em></p>
+
+  <p style="margin-top:48px; text-align:center; color:var(--gold-soft); font-style:italic; font-size:20px;">Patrick Suyti &nbsp;·&nbsp; Dr. Mateus Jeronimo</p>
+  <p style="text-align:center; color:var(--muted); font-size:13px; letter-spacing:0.2em; text-transform:uppercase; font-family:'Inter',sans-serif;">CPP · Cirurgião Particular Premium · 2026</p>
+
+  <div class="aside" style="margin-top:48px; text-align:center;">
+    <div class="kicker">PRÉVIA · V2</div>
+    <p style="margin:0;">Esta é a base — todas as 7 letras, 3 pilares, 8 missões e jornada de 12 meses estão aqui em formato condensado. A versão completa expande cada seção em 2-3x, com mais exemplos reais, mais frases-âncora, mais checklists, glossário e bibliografia. Diga "<strong>completo</strong>" e eu entrego em ~30 min.</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p class="signers">Cirurgião Particular Premium</p>
+  <p class="footer-meta">Patrick Suyti · Dr. Mateus Jeronimo</p>
+  <p class="footer-meta" style="margin-top:8px;">Edição 2026 · Documento vivo · Para uso exclusivo dos mentorados CPP</p>
+</footer>
+
+</body>
+</html>
